@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI提示词优化器 | 免费在线工具</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+.container{max-width:680px;margin:0 auto;padding:40px 20px}
+h1{text-align:center;font-size:28px;background:linear-gradient(135deg,#818cf8,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.sub{text-align:center;color:#64748b;margin-bottom:24px}
+.box{background:#1e293b;border-radius:12px;padding:24px;margin-bottom:16px}
+.box h2{font-size:16px;margin-bottom:12px;color:#94a3b8}
+textarea{width:100%;min-height:120px;background:#0f172a;border:1px solid #334155;border-radius:8px;color:#e2e8f0;padding:14px;font-size:14px;resize:vertical;font-family:inherit}
+textarea:focus{outline:none;border-color:#818cf8}
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:8px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
+.btn:hover{opacity:.9}
+.output{background:#0f172a;border-radius:8px;padding:16px;font-size:13px;line-height:1.7;white-space:pre-wrap;min-height:60px;display:none}
+.output.show{display:block}
+.copy{width:100%;padding:10px;background:#334155;border:none;border-radius:6px;color:#e2e8f0;cursor:pointer;font-size:13px;margin-top:8px;display:none}
+.copy.show{display:block}
+.upsell{text-align:center;background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:12px;padding:24px;margin-top:24px;border:1px solid #4338ca}
+.upsell p{color:#a5b4fc;margin-bottom:8px;font-size:14px}
+.upsell a{display:inline-block;padding:12px 28px;background:#6366f1;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;margin-top:8px}
+footer{text-align:center;color:#475569;padding:20px;font-size:12px;margin-top:20px}
+footer a{color:#818cf8}
+img.qr{margin:10px auto;display:block;width:160px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🧠 AI 提示词优化器</h1>
+<p class="sub">输入你的提示词 → 自动优化 → 质量翻倍</p>
+
+<div class="box">
+<h2>📝 原始提示词</h2>
+<textarea id="input" placeholder="输入你想优化的提示词...&#10;&#10;例：帮我写一篇关于AI的文章"></textarea>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+<button style="padding:6px 14px;border:1px solid #334155;border-radius:20px;background:#0f172a;color:#94a3b8;cursor:pointer;font-size:12px" onclick="optimize('role')">👤 加角色</button>
+<button style="padding:6px 14px;border:1px solid #334155;border-radius:20px;background:#0f172a;color:#94a3b8;cursor:pointer;font-size:12px" onclick="optimize('chain')">🔗 加思维链</button>
+<button style="padding:6px 14px;border:1px solid #334155;border-radius:20px;background:#0f172a;color:#94a3b8;cursor:pointer;font-size:12px" onclick="optimize('constraint')">📏 加约束</button>
+<button style="padding:6px 14px;border:1px solid #334155;border-radius:20px;background:#0f172a;color:#94a3b8;cursor:pointer;font-size:12px" onclick="optimize('all')">✨ 全部优化</button>
+</div>
+<button class="btn" onclick="optimize('all')">🚀 优化提示词</button>
+</div>
+
+<div class="box">
+<h2>✅ 优化结果</h2>
+<div class="output" id="output"></div>
+<button class="copy" id="copyBtn" onclick="copyResult()">📋 复制优化版本</button>
+</div>
+
+<div class="upsell">
+<p>🔧 不想每次手动优化？50 个专业提示词模板，扫码即用</p>
+<a href="https://lanwen902.github.io/ai-prompt-templates/">立即获取 ¥36 →</a>
+</div>
+</div>
+<footer>
+<a href="https://lanwen902.github.io/lang-quiz/">编程语言测试</a> · 
+<a href="https://lanwen902.github.io/commit-msg-gen/">Commit生成器</a>
+</footer>
+
+<script>
+const optimizers={
+role:p=>'你是一位资深专家。请回答以下问题：\n\n'+p,
+chain:p=>p+'\n\n请先逐步思考分析，再给出最终答案。',
+constraint:p=>p+'\n\n要求：简洁明了、结构清晰、包含具体示例。',
+all:p=>'你是一位资深专家，擅长清晰、结构化地表达。\n\n请回答以下问题。先逐步分析，再给出答案。\n要求：简洁明了、结构清晰、包含具体示例。\n\n'+p
+};
+
+function optimize(type){
+const input=document.getElementById('input').value.trim();
+if(!input){return}
+const result=optimizers[type](input);
+document.getElementById('output').textContent=result;
+document.getElementById('output').classList.add('show');
+document.getElementById('copyBtn').classList.add('show');
+}
+
+function copyResult(){
+const text=document.getElementById('output').textContent;
+navigator.clipboard.writeText(text).then(()=>{
+document.getElementById('copyBtn').textContent='✅ 已复制！';
+setTimeout(()=>document.getElementById('copyBtn').textContent='📋 复制优化版本',2000);
+});
+}
+</script>
+</body>
+</html>
